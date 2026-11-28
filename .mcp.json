@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "doggo-pixel": {
+      "command": "node",
+      "args": ["src/mcp/main.ts"]
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "doggo-pixel",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pixel art as code over MCP: a sandboxed JS DSL (.dgpx.js), a deterministic renderer, checks and exports.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "bin": {
+    "doggo-pixel-mcp": "./src/mcp/main.ts"
+  },
+  "scripts": {
+    "mcp": "node src/mcp/main.ts",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "test:serial": "node --test --test-concurrency=1 \"test/**/*.test.ts\"",
+    "typecheck": "tsc -p tsconfig.json",
+    "golden": "node scripts/update-golden.ts",
+    "export": "node scripts/export.ts",
+    "check-art": "node scripts/check.ts",
+    "history": "node scripts/history.ts",
+    "check": "npm run typecheck && npm test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "quickjs-emscripten": "^0.32.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "typescript": "^7.0.2"
+  }
+}

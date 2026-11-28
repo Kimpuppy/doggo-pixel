@@ -1,0 +1,517 @@
+[
+  {
+    "name": "dgpx_help",
+    "description": "The reference, a section at a time. No term: the index with sizes. Start with 'start'.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "term": {
+          "description": "A section, op or option",
+          "type": "string"
+        }
+      }
+    }
+  },
+  {
+    "name": "dgpx_new",
+    "description": "Make an art file from a template. Fails if the file exists.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "Art file (.dgpx.js) in the work folder"
+        },
+        "template": {
+          "type": "string",
+          "enum": [
+            "sprite",
+            "anim",
+            "sheet"
+          ]
+        },
+        "palette": {
+          "description": ".hex palette in the art file's folder; default: a small built-in one",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "template"
+      ]
+    }
+  },
+  {
+    "name": "dgpx_list",
+    "description": "Map of an art file: each definition's line range and its comment's first line; constants with no comment share the line before.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "Art file (.dgpx.js) in the work folder"
+        }
+      },
+      "required": [
+        "path"
+      ]
+    }
+  },
+  {
+    "name": "dgpx_look",
+    "description": "Render assets: a scaled PNG (1024 px at most) and size, frames, changes since the last look, warnings, measures.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "Art file (.dgpx.js) in the work folder"
+        },
+        "assets": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "frames": {
+          "description": "\"0\" (default), \"0,2\", \"0-3\" or \"all\"",
+          "type": "string"
+        },
+        "region": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 4,
+          "maxItems": 4,
+          "description": "[x, y, w, h]"
+        },
+        "scale": {
+          "description": "Default: the biggest that fits",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1024
+        },
+        "grey": {
+          "description": "Lightness only, to judge values",
+          "type": "boolean"
+        },
+        "vs": {
+          "description": "last (default), source, bones, asset[#f], png:path, at:x,y ...",
+          "type": "string"
+        },
+        "on": {
+          "description": "Under it: #rrggbb, or an asset, pivot on pivot",
+          "type": "string"
+        },
+        "palette": {
+          "description": "From palettes(); default: the file's own",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "assets"
+      ]
+    }
+  },
+  {
+    "name": "dgpx_ascii",
+    "description": "One frame as palette keys with x/y ticks (96x96 at most).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "Art file (.dgpx.js) in the work folder"
+        },
+        "asset": {
+          "type": "string"
+        },
+        "frame": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9999
+        },
+        "region": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 4,
+          "maxItems": 4,
+          "description": "[x, y, w, h]"
+        }
+      },
+      "required": [
+        "path",
+        "asset"
+      ]
+    }
+  },
+  {
+    "name": "dgpx_steps",
+    "description": "Which ops wrote one pixel (file:line:col), which shows, then swap/reduce/outline; follows stamps, bases, scenes.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "Art file (.dgpx.js) in the work folder"
+        },
+        "asset": {
+          "type": "string"
+        },
+        "x": {
+          "type": "integer",
+          "minimum": -4096,
+          "maximum": 4096,
+          "description": "As dgpx_look shows the frame"
+        },
+        "y": {
+          "type": "integer",
+          "minimum": -4096,
+          "maximum": 4096
+        },
+        "frame": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9999
+        }
+      },
+      "required": [
+        "path",
+        "asset",
+        "x",
+        "y"
+      ]
+    }
+  },
+  {
+    "name": "dgpx_describe",
+    "description": "A scene() as text: per place() its box, share hidden, edge contrast with what is behind, motion, loop cuts; a pose() anim's layer paths; or an fx's px, box and keys by frame.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "Art file (.dgpx.js) in the work folder"
+        },
+        "asset": {
+          "type": "string"
+        },
+        "frame": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9999
+        }
+      },
+      "required": [
+        "path",
+        "asset"
+      ]
+    }
+  },
+  {
+    "name": "dgpx_check",
+    "description": "Check the file: ok, errors, warnings, LOOK entries to read, rules that ran and notRun.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "Art file (.dgpx.js) in the work folder"
+        },
+        "assets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "path"
+      ]
+    }
+  },
+  {
+    "name": "dgpx_approve",
+    "description": "Approve frames; dgpx_check and dgpx_look report later changes.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "Art file (.dgpx.js) in the work folder"
+        },
+        "assets": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "frames": {
+          "description": "Default \"all\"",
+          "type": "string"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "approved",
+            "tentative",
+            "draft"
+          ]
+        }
+      },
+      "required": [
+        "path",
+        "assets"
+      ]
+    }
+  },
+  {
+    "name": "dgpx_export",
+    "description": "Write the targets' files under outDir. Default: all assets but parts, all sheets.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "Art file (.dgpx.js) in the work folder"
+        },
+        "assets": {
+          "description": "Assets or sheets",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "targets": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "png",
+              "gif",
+              "sheet",
+              "share",
+              "aseprite",
+              "normal"
+            ]
+          }
+        },
+        "outDir": {
+          "type": "string",
+          "description": "Relative to the work folder"
+        },
+        "share": {
+          "description": "Scale of share copies (4)",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32
+        },
+        "ppu": {
+          "description": "Sheets' pixels per unit (32)",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "palette": {
+          "description": "From palettes(); default: the file's own",
+          "type": "string"
+        },
+        "normal": {
+          "description": "Normal maps: opengl (default) or directx",
+          "type": "string",
+          "enum": [
+            "opengl",
+            "directx"
+          ]
+        },
+        "rgba": {
+          "description": "PNGs as RGBA",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "path",
+        "targets",
+        "outDir"
+      ]
+    }
+  },
+  {
+    "name": "dgpx_import",
+    "description": "A scaled-up or generated pixel image (PNG) into a png: part on the art's palette.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "image": {
+          "type": "string",
+          "description": "PNG in the work folder"
+        },
+        "path": {
+          "type": "string",
+          "description": "Art file whose palette to fit"
+        },
+        "out": {
+          "type": "string",
+          "description": "PNG part, in the art file's folder"
+        },
+        "pixel": {
+          "description": "Cell size in image px",
+          "type": "number",
+          "minimum": 2
+        },
+        "cells": {
+          "description": "Asked [w, h]",
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "fixed": {
+          "description": "Fixed steps",
+          "type": "boolean"
+        },
+        "maxKeys": {
+          "description": "At most this many keys",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096
+        },
+        "alpha": {
+          "description": "Drawn from alpha (128)",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 255
+        },
+        "background": {
+          "description": "Clear the ground: true or its key",
+          "type": [
+            "boolean",
+            "string"
+          ]
+        },
+        "overwrite": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "image",
+        "path",
+        "out"
+      ]
+    }
+  },
+  {
+    "name": "dgpx_generate",
+    "description": "Images from your providers ($DGPX_PROVIDERS), kept under out with a .json record, for dgpx_import.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "prompt": {
+          "type": "string"
+        },
+        "w": {
+          "description": "Drawing size in pixels",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1024
+        },
+        "h": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1024
+        },
+        "provider": {
+          "description": "Default: the only one",
+          "type": "string"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "path": {
+          "description": "Its palette goes to the provider",
+          "type": "string"
+        },
+        "base": {
+          "description": "Asset[#frame] of path to edit",
+          "type": "string"
+        },
+        "reference": {
+          "description": "PNG to follow",
+          "type": "string"
+        },
+        "out": {
+          "description": "Folder (gen)",
+          "type": "string"
+        }
+      },
+      "required": [
+        "prompt"
+      ]
+    }
+  },
+  {
+    "name": "dgpx_patch",
+    "description": "Replace exact text in an art file; kept only if it still loads. Lists build errors, or shows asset.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "Art file (.dgpx.js) in the work folder"
+        },
+        "edits": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "old": {
+                "type": "string"
+              },
+              "new": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "old",
+              "new"
+            ]
+          }
+        },
+        "asset": {
+          "description": "Shown after, as dgpx_look",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "edits"
+      ]
+    }
+  }
+]
