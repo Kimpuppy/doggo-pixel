@@ -180,6 +180,8 @@ default_tools_approval_mode = "approve"       # 아래 설명 참고
   </tr>
 </table>
 
+더 많은 이펙트는 [갤러리](docs/gallery.ko.md)에서 카테고리별로 볼 수 있습니다.
+
 명령줄에서 내보내 볼 수 있습니다.
 
 ```sh

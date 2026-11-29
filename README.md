@@ -180,6 +180,8 @@ The tools' schemas are kept within a token budget (`src/mcp/budget.ts`).
   </tr>
 </table>
 
+More effects, by category, are in the [gallery](docs/gallery.md).
+
 Export one from the command line:
 
 ```sh
